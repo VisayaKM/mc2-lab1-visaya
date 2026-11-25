@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lab Tasks</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item lines="none">
+    <ion-input
+      label="Task Title"
+      labelPlacement="stacked"
+      [ngModel]="title"
+      (ngModelChange)="onTitleChange($event)"
+      placeholder="e.g. Submit lab report"
+      [clearInput]="true"
+    ></ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-input
+      label="Subject / Tag"
+      labelPlacement="stacked"
+      [(ngModel)]="course"
+      placeholder="e.g. Mobile Computing 2"
+      [clearInput]="true"
+    ></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="addTask()" class="ion-margin-top">
+    Add Task
+  </ion-button>
+
+  <ion-text color="danger" *ngIf="errorMsg">
+    <p class="ion-padding-start">{{ errorMsg }}</p>
+  </ion-text>
+
+  <ion-list *ngIf="tasks.length > 0; else emptyState" class="ion-margin-top">
+    <ion-item *ngFor="let task of tasks; trackBy: trackById">
+      <ion-checkbox
+        slot="start"
+        [checked]="task.completed"
+        (ionChange)="toggleCompleted(task)"
+      ></ion-checkbox>
+      <ion-label>
+        <h2 [style.textDecoration]="task.completed ? 'line-through' : 'none'">
+          {{ task.title }}
+        </h2>
+        <p *ngIf="task.course">{{ task.course }}</p>
+        <ion-note *ngIf="task.createdAt">
+          {{ task.createdAt | date: 'short' }}
+        </ion-note>
+      </ion-label>
+      <ion-button
+        slot="end"
+        fill="clear"
+        color="danger"
+        (click)="remove(task)"
+        aria-label="Delete task"
+      >
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #emptyState>
+    <p class="ion-padding ion-text-center" style="opacity: 0.6">
+      No tasks yet. Add your first task above.
+    </p>
+  </ng-template>
+</ion-content>
