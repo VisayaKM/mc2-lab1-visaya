@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/sales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sale details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (sale() === undefined) {
+    <div class="state">
+      <ion-spinner></ion-spinner>
+    </div>
+  } @else if (sale() === null) {
+    <p class="state">This sale no longer exists.</p>
+  } @else {
+    <h2>{{ sale()!.customerName }}</h2>
+    <p class="meta">{{ sale()!.createdAt | date: 'MMMM d, y h:mm a' }}</p>
+
+    <ion-list>
+      <ion-list-header>
+        <ion-label>Items (from the subcollection)</ion-label>
+      </ion-list-header>
+
+      @for (it of items(); track it.id) {
+        <ion-item>
+          <ion-label>
+            <h3>{{ it.productName }}</h3>
+            <p>{{ it.qty }} × ₱{{ it.unitPrice | number: '1.2-2' }}</p>
+          </ion-label>
+          <ion-note slot="end" color="dark">₱{{ it.lineTotal | number: '1.2-2' }}</ion-note>
+        </ion-item>
+      }
+
+      <ion-item lines="none">
+        <ion-label><strong>Total</strong></ion-label>
+        <ion-note slot="end" color="dark">
+          <strong>₱{{ sale()!.total | number: '1.2-2' }}</strong>
+        </ion-note>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" fill="outline" color="danger" (click)="confirmDelete()">
+      Delete sale
+    </ion-button>
+  }
+</ion-content>

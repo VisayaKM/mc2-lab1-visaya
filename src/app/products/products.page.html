@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Products</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-list-header>
+      <ion-label>{{ editingId() ? 'Edit product' : 'New product' }}</ion-label>
+    </ion-list-header>
+
+    <ion-item>
+      <ion-input
+        label="Name"
+        labelPlacement="stacked"
+        [(ngModel)]="form.name"
+        placeholder="e.g., Bond paper A4"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Price (₱)"
+        labelPlacement="stacked"
+        type="number"
+        [(ngModel)]="form.price"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Stock"
+        labelPlacement="stacked"
+        type="number"
+        [(ngModel)]="form.stock"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Category"
+        labelPlacement="stacked"
+        [(ngModel)]="form.category"
+        placeholder="e.g., Paper"
+      ></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" (click)="save()" [disabled]="!canSave()">
+    {{ editingId() ? 'Update product' : 'Save product' }}
+  </ion-button>
+
+  @if (editingId()) {
+    <ion-button expand="block" fill="clear" (click)="clear()">Cancel edit</ion-button>
+  }
+
+  @if (loading()) {
+    <div class="state">
+      <ion-spinner></ion-spinner>
+      <p>Loading products…</p>
+    </div>
+  } @else if (error()) {
+    <ion-text color="danger">
+      <p class="state">Could not load products: {{ error() }}</p>
+    </ion-text>
+  } @else {
+    <ion-list>
+      <ion-list-header>
+        <ion-label>All products ({{ products().length }})</ion-label>
+      </ion-list-header>
+
+      @for (p of products(); track p.id) {
+        <ion-item>
+          <ion-label>
+            <h2>{{ p.name }}</h2>
+            <p>{{ p.category || 'No category' }} · Stock: {{ p.stock }}</p>
+          </ion-label>
+          <ion-note slot="end" color="dark">₱{{ p.price | number: '1.2-2' }}</ion-note>
+          <ion-button slot="end" fill="clear" (click)="edit(p)">Edit</ion-button>
+          <ion-button slot="end" fill="clear" color="danger" (click)="confirmDelete(p)">Delete</ion-button>
+        </ion-item>
+      } @empty {
+        <ion-item lines="none">
+          <ion-label color="medium">No products yet. Add your first one above.</ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

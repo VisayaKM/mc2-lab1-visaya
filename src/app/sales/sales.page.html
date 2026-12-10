@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sales</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-list-header>
+      <ion-label>New sale</ion-label>
+    </ion-list-header>
+
+    <ion-item>
+      <ion-input
+        label="Customer"
+        labelPlacement="stacked"
+        [(ngModel)]="customerName"
+        placeholder="e.g., Ana Reyes"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-select
+        label="Product"
+        labelPlacement="stacked"
+        [(ngModel)]="pickedId"
+        placeholder="Choose a product"
+      >
+        @for (p of products(); track p.id) {
+          <ion-select-option [value]="p.id">
+            {{ p.name }} (₱{{ p.price | number: '1.2-2' }})
+          </ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Qty"
+        labelPlacement="stacked"
+        type="number"
+        [(ngModel)]="qty"
+        [min]="1"
+      ></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" fill="outline" (click)="addLine()" [disabled]="!pickedId">
+    Add line
+  </ion-button>
+
+  @if (lines().length) {
+    <ion-list>
+      @for (l of lines(); track $index) {
+        <ion-item>
+          <ion-label>{{ l.qty }} × {{ l.productName }}</ion-label>
+          <ion-note slot="end">₱{{ l.unitPrice * l.qty | number: '1.2-2' }}</ion-note>
+          <ion-button slot="end" fill="clear" color="danger" (click)="removeLine($index)">
+            Remove
+          </ion-button>
+        </ion-item>
+      }
+      <ion-item lines="none">
+        <ion-label><strong>Total</strong></ion-label>
+        <ion-note slot="end" color="dark">
+          <strong>₱{{ total() | number: '1.2-2' }}</strong>
+        </ion-note>
+      </ion-item>
+    </ion-list>
+  }
+
+  <ion-button expand="block" (click)="saveSale()" [disabled]="!canSave()">
+    {{ saving() ? 'Saving…' : 'Save sale' }}
+  </ion-button>
+
+  @if (loading()) {
+    <div class="state">
+      <ion-spinner></ion-spinner>
+      <p>Loading sales…</p>
+    </div>
+  } @else if (error()) {
+    <ion-text color="danger">
+      <p class="state">Could not load sales: {{ error() }}</p>
+    </ion-text>
+  } @else {
+    <ion-list>
+      <ion-list-header>
+        <ion-label>Recent sales ({{ sales().length }})</ion-label>
+      </ion-list-header>
+
+      @for (s of sales(); track s.id) {
+        <ion-item [routerLink]="['/sales', s.id]" detail="true">
+          <ion-label>
+            <h2>{{ s.customerName }}</h2>
+            <p>{{ s.itemCount }} item(s) · {{ s.createdAt | date: 'MMM d, h:mm a' }}</p>
+          </ion-label>
+          <ion-note slot="end" color="dark">₱{{ s.total | number: '1.2-2' }}</ion-note>
+        </ion-item>
+      } @empty {
+        <ion-item lines="none">
+          <ion-label color="medium">No sales yet. Record one above.</ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

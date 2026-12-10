@@ -1,73 +1,10 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Cloud Notes</ion-title>
-    <ion-buttons slot="end">
-      <ion-button routerLink="/tasks">Tasks</ion-button>
-    </ion-buttons>
+  <ion-toolbar color="primary">
+    <ion-title>Mini Store</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-item lines="none">
-    <ion-input
-      label="Title"
-      labelPlacement="stacked"
-      [ngModel]="title"
-      (ngModelChange)="onTitleChange($event)"
-      placeholder="e.g. Buy milk"
-      [clearInput]="true"
-    ></ion-input>
-  </ion-item>
-
-  <ion-item lines="none">
-    <ion-textarea
-      label="Notes"
-      labelPlacement="stacked"
-      [(ngModel)]="body"
-      rows="3"
-      placeholder="Optional details..."
-    ></ion-textarea>
-  </ion-item>
-
-  <ion-button expand="block" (click)="addNote()" class="ion-margin-top">
-    Add Note
-  </ion-button>
-
-  <ion-text color="danger" *ngIf="errorMsg">
-    <p class="ion-padding-start">{{ errorMsg }}</p>
-  </ion-text>
-
-  <ion-list *ngIf="notes.length > 0; else emptyState" class="ion-margin-top">
-    <ion-item *ngFor="let note of notes; trackBy: trackById">
-      <ion-checkbox
-        slot="start"
-        [checked]="note.done"
-        (ionChange)="toggleDone(note)"
-      ></ion-checkbox>
-      <ion-label>
-        <h2 [style.textDecoration]="note.done ? 'line-through' : 'none'">
-          {{ note.title }}
-        </h2>
-        <p *ngIf="note.body">{{ note.body }}</p>
-        <ion-note *ngIf="note.createdAt">
-          {{ note.createdAt | date: 'short' }}
-        </ion-note>
-      </ion-label>
-      <ion-button
-        slot="end"
-        fill="clear"
-        color="danger"
-        (click)="remove(note)"
-        aria-label="Delete note"
-      >
-        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-      </ion-button>
-    </ion-item>
-  </ion-list>
-
-  <ng-template #emptyState>
-    <p class="ion-padding ion-text-center" style="opacity: 0.6">
-      No notes yet. Add your first one above.
-    </p>
-  </ng-template>
+  <ion-button expand="block" routerLink="/products">Products</ion-button>
+  <ion-button expand="block" routerLink="/sales">Sales</ion-button>
 </ion-content>

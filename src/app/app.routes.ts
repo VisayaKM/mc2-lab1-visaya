@@ -3,11 +3,23 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    loadComponent: () =>
+      import('./home/home.page').then((m) => m.HomePage),
   },
   {
-    path: 'tasks',
-    loadComponent: () => import('./tasks/tasks.page').then((m) => m.TasksPage),
+    path: 'products',
+    loadComponent: () =>
+      import('./products/products.page').then((m) => m.ProductsPage),
+  },
+  {
+    path: 'sales',
+    loadComponent: () =>
+      import('./sales/sales.page').then((m) => m.SalesPage),
+  },
+  {
+    path: 'sales/:id',
+    loadComponent: () =>
+      import('./sale-detail/sale-detail.page').then((m) => m.SaleDetailPage),
   },
   {
     path: '',
